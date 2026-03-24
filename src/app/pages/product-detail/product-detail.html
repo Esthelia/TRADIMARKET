@@ -1,0 +1,143 @@
+<div class="product-page">
+  <nz-breadcrumb class="breadcrumb-chic">
+    <nz-breadcrumb-item>Maison Tradimarket</nz-breadcrumb-item>
+    <nz-breadcrumb-item>Haute Couture</nz-breadcrumb-item>
+    <nz-breadcrumb-item><strong>{{ product.name }}</strong></nz-breadcrumb-item>
+  </nz-breadcrumb>
+
+  <nz-row [nzGutter]="[60, 40]">
+    <nz-col [nzXs]="24" [nzLg]="14">
+      <div class="gallery-master">
+        <div class="exclusive-badge">Pièce Unique</div>
+        <div class="main-viewport">
+          <img nz-image [nzSrc]="activeImage" [alt]="product.name" class="img-hero" />
+        </div>
+        <div class="thumbnail-list">
+          <div *ngFor="let img of product.images" class="thumb-wrapper" 
+               [class.is-active]="img === activeImage" (click)="activeImage = img">
+            <img [src]="img" alt="Vue produit" />
+          </div>
+        </div>
+      </div>
+    </nz-col>
+
+    <nz-col [nzXs]="24" [nzLg]="10">
+      <div class="sticky-panel">
+        <div class="product-brand">{{ product.brand }}</div>
+        <h1 class="elegant-title">{{ product.name }}</h1>
+        
+        <div class="rating-luxury">
+          <nz-rate [ngModel]="product.avgRating" nzDisabled></nz-rate>
+          <span class="count">({{ product.reviews.length }} Avis Clients)</span>
+        </div>
+
+        <div class="price-display-box">
+          <div class="price-row">
+            <span class="price-label">Prix d'acquisition</span>
+            <span class="price-value crimson-text">{{ product.salePrice | currency:'EUR' }}</span>
+          </div>
+          <div class="price-row secondary">
+            <span class="price-label">Option Location Premium</span>
+            <span class="price-value">{{ product.rentPrice | currency:'EUR' }}<small>/jour</small></span>
+          </div>
+        </div>
+
+        <nz-divider class="divider-gold"></nz-divider>
+
+        <div class="option-section">
+          <div class="section-header">
+            <span class="section-title">Mesures de l'Atelier</span>
+            <a class="guide-link">Guide de confection</a>
+          </div>
+          <nz-radio-group [(ngModel)]="selectedSize" nzButtonStyle="solid" class="size-selector-luxury">
+            <label nz-radio-button *ngFor="let s of product.sizes" [nzValue]="s">{{ s }}</label>
+          </nz-radio-group>
+        </div>
+
+        <div class="option-section">
+          <span class="section-title">Calendrier des Cérémonies (Location)</span>
+          <nz-range-picker [(ngModel)]="rentDates" [nzDisabledDate]="disabledDate"
+            (ngModelChange)="calculateTotal()" class="luxury-picker" [nzFormat]="'dd/MM/yyyy'">
+          </nz-range-picker>
+          
+          <div class="invoice-preview" *ngIf="rentDates && rentDates.length === 2">
+            <div class="inv-row"><span>Réservation :</span> <span>{{ daysCount }} jours</span></div>
+            <div class="inv-row grand-total"><span>Total :</span> <span>{{ totalRentPrice | currency:'EUR' }}</span></div>
+          </div>
+        </div>
+
+        <div class="cta-container">
+          <button nz-button class="btn-royal-buy" nzBlock>
+            <span nz-icon nzType="shopping" nzTheme="outline"></span> Ajouter au coffret
+          </button>
+          <div class="cta-sub-row">
+            <button nz-button class="btn-outline-crimson" (click)="handleContact()">
+              <span nz-icon nzType="customer-service" nzTheme="outline"></span> Conciergerie
+            </button>
+            <button nz-button class="btn-wishlist"><span nz-icon nzType="heart"></span></button>
+          </div>
+        </div>
+
+        <div class="luxury-perks">
+          <div class="perk"><span nz-icon nzType="safety-certificate"></span> Authenticité Garantie</div>
+          <div class="perk"><span nz-icon nzType="gift"></span> Packaging Signature</div>
+        </div>
+      </div>
+    </nz-col>
+  </nz-row>
+
+  <div class="luxury-features-grid">
+    <nz-row [nzGutter]="[32, 32]">
+      <nz-col [nzXs]="24" [nzMd]="8">
+        <div class="feature-card">
+          <span nz-icon nzType="trophy" class="gold-icon"></span>
+          <h3>Fait Main</h3>
+          <p>Plus de 48h de travail manuel par nos maîtres artisans pour chaque pièce.</p>
+        </div>
+      </nz-col>
+      <nz-col [nzXs]="24" [nzMd]="8">
+        <div class="feature-card">
+          <span nz-icon nzType="global" class="gold-icon"></span>
+          <h3>Éco-Responsable</h3>
+          <p>Coton biologique certifié et teintures végétales sans impact environnemental.</p>
+        </div>
+      </nz-col>
+      <nz-col [nzXs]="24" [nzMd]="8">
+        <div class="feature-card">
+          <span nz-icon nzType="car" class="gold-icon"></span>
+          <h3>Livraison Assurée</h3>
+          <p>Transport sécurisé avec assurance valeur réelle pour une tranquillité totale.</p>
+        </div>
+      </nz-col>
+    </nz-row>
+  </div>
+
+  <div class="technical-sheet">
+    <h2 class="sub-title-chic">Fiche Technique & Entretien</h2>
+    <nz-row [nzGutter]="[40, 40]">
+      <nz-col [nzXs]="24" [nzMd]="12">
+        <div class="spec-group">
+          <div class="spec-line"><span>Composition</span><strong>{{ product.details.composition }}</strong></div>
+          <div class="spec-line"><span>Poids</span><strong>{{ product.details.poids }}</strong></div>
+        </div>
+      </nz-col>
+      <nz-col [nzXs]="24" [nzMd]="12">
+        <div class="spec-group">
+          <div class="spec-line"><span>Lieu de Confection</span><strong>{{ product.details.provenance }}</strong></div>
+          <div class="spec-line"><span>Conseil d'entretien</span><strong>{{ product.details.entretien }}</strong></div>
+        </div>
+      </nz-col>
+    </nz-row>
+  </div>
+
+  <div class="bottom-details">
+    <nz-collapse nzAccordion [nzBordered]="false" class="collapse-chic">
+      <nz-collapse-panel nzHeader="L'Histoire de la Maison" [nzActive]="true">
+        <p class="story-text">{{ product.description }}</p>
+      </nz-collapse-panel>
+      <nz-collapse-panel nzHeader="Politique de Retour & Échange">
+        <p>Conformément aux standards de la Haute Couture, les retours sont acceptés sous 14 jours dans leur emballage d'origine scellé.</p>
+      </nz-collapse-panel>
+    </nz-collapse>
+  </div>
+</div>

@@ -1,0 +1,135 @@
+<section class="hero-container">
+  <div class="hero-visual">
+    <img src="assets/images/tradi.jpg" class="hero-img" alt="Tradimarket Hero">
+    <div class="hero-overlay"></div>
+  </div>
+  
+  <div class="glass-blob top-blob"></div>
+  <div class="glass-blob bottom-blob"></div>
+
+  <div class="hero-content">
+    <div class="content-wrapper">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Authenticité Garantie
+      </div>
+
+      <h1 class="hero-title">
+        Tradimarket
+        <span class="hero-subtitle">L'élégance de nos <br> <span class="highlight">traditions</span> à portée de clic.</span>
+      </h1>
+
+      <p class="hero-description">
+        La première marketplace dédiée aux tenues traditionnelles. 
+        Un pont entre les artisans d'exception et les passionnés de culture.
+      </p>
+
+      <div class="hero-actions">
+        <a nz-button 
+          nzType="primary" 
+          routerLink="/product" 
+          class="btn-explore">
+          <span>Explorer la collection</span>
+          <span nz-icon nzType="arrow-right"></span>
+        </a>
+
+        <a nz-button 
+          nzType="text" 
+          routerLink="/auth/register-vendor" 
+          class="btn-vendor">
+          <span>Devenir vendeur</span>
+          <span class="hover-line"></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="social-sidebar">
+      <div class="line"></div>
+      <a href="#"><span nz-icon nzType="facebook"></span></a>
+      <a href="#"><span nz-icon nzType="instagram"></span></a>
+      <a href="#"><span nz-icon nzType="twitter"></span></a>
+    </div>
+  </div>
+</section>
+
+
+
+
+<section class="objectifs-premium">
+  <div class="abstract-shape shape-1"></div>
+  <div class="abstract-shape shape-2"></div>
+
+  <div class="container">
+    <div class="header-flex">
+      <div class="title-area">
+        <h6 class="top-label">Nos ambitions</h6>
+        <h2 class="display-title">Pourquoi choisir <br> <span>Tradimarket ?</span></h2>
+      </div>
+      <div class="desc-area">
+        <p>Nous redéfinissons les standards de la marketplace culturelle avec des engagements forts et une vision tournée vers l'excellence.</p>
+      </div>
+    </div>
+
+    <div class="grid-layout">
+      @for (item of objectifs; track $index) {
+        <div class="goal-item" [ngClass]="'item-' + $index">
+          <div class="item-number">0{{ $index + 1 }}</div>
+          <div class="item-content">
+            <div class="icon-circle">
+              <span nz-icon [nzType]="item.icon"></span>
+            </div>
+            <h4>{{ item.title }}</h4>
+            <p>{{ item.desc }}</p>
+          </div>
+          <div class="hover-overlay"></div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+
+
+<section class="roles-section">
+  <div class="container">
+    <div class="text-center mb-16">
+      <h2 class="section-title">Choisissez votre <span class="highlight">Expérience</span></h2>
+      <p class="section-subtitle">Une plateforme adaptée à chaque profil pour une immersion totale dans la tradition.</p>
+    </div>
+
+    <div nz-row [nzGutter]="[32, 32]" nzJustify="center">
+      <div nz-col [nzXs]="24" [nzMd]="12" [nzLg]="8" *ngFor="let role of roles">
+        <div class="role-card" [style.--theme-color]="role.color">
+          <div class="card-bg-shape"></div>
+          
+          <div class="card-content">
+            <div class="icon-box">
+              <span nz-icon [nzType]="role.icon" nzTheme="outline"></span>
+            </div>
+            
+            <div class="role-header">
+              <h3>{{ role.type }}</h3>
+              <span class="role-subtitle">{{ role.subtitle }}</span>
+            </div>
+
+            <p class="role-desc">{{ role.desc }}</p>
+
+            <ul class="feature-list">
+              <li *ngFor="let feat of role.features">
+                <span nz-icon nzType="check-circle" nzTheme="fill"></span>
+                {{ feat }}
+              </li>
+            </ul>
+
+            <button nz-button nzType="primary" nzBlock nzSize="large" class="cta-button">
+              {{ role.btnText }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+

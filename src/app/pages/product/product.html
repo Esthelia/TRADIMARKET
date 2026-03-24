@@ -1,0 +1,114 @@
+<br><br><br>
+
+<nz-layout class="search-layout">
+  <nz-sider nzWidth="300px" nzTheme="light" class="filter-sidebar" [nzBreakpoint]="'lg'" [nzCollapsedWidth]="0">
+    <div class="sidebar-header">
+      <h3>Filtres</h3>
+      <button nz-button nzType="text" class="reset-btn">Réinitialiser</button>
+    </div>
+
+    <div class="filter-group">
+      <label>Type de vêtement</label>
+      <nz-select nzShowSearch nzAllowClear nzPlaceHolder="Choisir un type" [(ngModel)]="searchQuery">
+        <nz-option nzLabel="Complet Homme" nzValue="homme"></nz-option>
+        <nz-option nzLabel="Robe Femme" nzValue="femme"></nz-option>
+        <nz-option nzLabel="Accessoires" nzValue="acc"></nz-option>
+      </nz-select>
+    </div>
+
+    <div class="filter-group">
+      <label>Gamme de prix (FCFA)</label>
+      <nz-slider nzRange [nzMin]="0" [nzMax]="200000" [(ngModel)]="priceRange"></nz-slider>
+      <div class="price-labels">
+        <span>{{priceRange[0]}}</span>
+        <span>{{priceRange[1]}}</span>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <label>Style & Occasion</label>
+      <nz-select nzMode="multiple" nzPlaceHolder="Sélectionner styles">
+        <nz-option nzLabel="Mariage" nzValue="mariage"></nz-option>
+        <nz-option nzLabel="Cérémonie Religieuse" nzValue="religion"></nz-option>
+        <nz-option nzLabel="Quotidien Chic" nzValue="chic"></nz-option>
+      </nz-select>
+    </div>
+
+    <div class="filter-group">
+      <label>Ville</label>
+      <nz-select nzShowSearch nzPlaceHolder="Toute la Côte d'Ivoire">
+        <nz-option nzLabel="Abidjan" nzValue="abj"></nz-option>
+        <nz-option nzLabel="Yamoussoukro" nzValue="yakro"></nz-option>
+        <nz-option nzLabel="Bouaké" nzValue="bk"></nz-option>
+      </nz-select>
+    </div>
+
+    <button nz-button nzType="primary" nzBlock class="apply-btn">Appliquer les filtres</button>
+  </nz-sider>
+
+  <nz-layout class="content-area">
+    <nz-content>
+      <div class="search-header">
+        <nz-input-group [nzPrefix]="prefixIconSearch" class="main-search">
+          <input type="text" nz-input placeholder="Chercher un pagne, une marque, un style..." />
+        </nz-input-group>
+        <ng-template #prefixIconSearch>
+          <span nz-icon nzType="search"></span>
+        </ng-template>
+      </div>
+
+     <div class="product-grid-container">
+        <div class="grid-info">
+          <span><strong>{{products.length}}</strong> articles trouvés</span>
+          <nz-select nzDefaultValue="popular" nzSize="small" class="sort-select">
+            <nz-option nzLabel="Plus populaires" nzValue="popular"></nz-option>
+            <nz-option nzLabel="Prix croissant" nzValue="low"></nz-option>
+          </nz-select>
+        </div>
+
+        <div nz-row [nzGutter]="[24, 24]">
+          <div nz-col [nzXs]="24" [nzSm]="12" [nzXl]="8" *ngFor="let p of products">
+            <div class="product-card">
+              
+              <div class="image-wrapper" [routerLink]="['/product-detail', p.id]">
+                <img [src]="p.img" [alt]="p.title">
+                <div class="card-tag" *ngIf="p.tag">{{p.tag}}</div>
+                <button class="wishlist-btn" (click)="$event.stopPropagation(); toggleWishlist(p)">
+                  <span nz-icon nzType="heart"></span>
+                </button>
+              </div>
+
+              <div class="product-info">
+                <div class="info-top">
+                  <span class="city"><span nz-icon nzType="environment"></span> {{p.city}}</span>
+                  <span class="style">{{p.style}}</span>
+                </div>
+                
+                <h4 class="product-title">{{p.title}}</h4>
+                
+                <a class="view-details" [routerLink]="['/product-detail', p.id]">
+                  Voir les détails <span nz-icon nzType="arrow-right" nzTheme="outline"></span>
+                </a>
+
+                <div class="info-bottom">
+                  <span class="price">{{p.price | number}} <small>FCFA</small></span>
+                  
+                  <button 
+                    nz-button 
+                    nzType="primary" 
+                    nzShape="circle" 
+                    class="cart-add" 
+                    nz-tooltip
+                    nzTooltipTitle="Ajouter au panier"
+                    (click)="addToCart(p)">
+                    <span nz-icon nzType="shopping-cart"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nz-content>
+  </nz-layout>
+</nz-layout>
